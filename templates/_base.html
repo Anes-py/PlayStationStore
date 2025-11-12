@@ -942,7 +942,10 @@
         </symbol>
       </svg>
     </div>
+
     <div class="flex min-h-screen flex-col">
+
+
       <header>
         <!-- Header -->
         <div class="fixed left-0 right-0 top-0 z-30 bg-muted">
@@ -1249,7 +1252,7 @@
                       </ul>
                     </div>
                     {% else %}
-                    <a href="{% url 'login' %}">
+                    <a href="">
                       <div
                         class="flex h-8 cursor-pointer items-center justify-center rounded-lg border  px-4 text-sm font-medium  transition-colors duration-200 hover:bg-primary hover:text-white    dark:hover:bg-primary dark:hover:text-white"
                       >
@@ -1312,7 +1315,7 @@
                                     src="{{ item.product.main_image.url }}"
                                   />
                                 </a>
-                                <form action="{% url 'cart-remove' item.id %}" method="post">
+                                <form action="" method="post">
                                   {% csrf_token %}
                                 <button
                                   class="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-background"
@@ -2258,7 +2261,7 @@
             </ul>
           </div>
           {% else %}
-          <a href="{% url 'login' %}">
+          <a href="">
             <div
                     class="flex h-8 cursor-pointer items-center justify-center rounded-lg border  px-4 text-sm font-medium  transition-colors duration-200 hover:bg-primary hover:text-white    dark:hover:bg-primary dark:hover:text-white"
             >
@@ -2312,7 +2315,7 @@
                         src="{{ item.product.main_image.url }}"
                       />
                     </a>
-                    <form action="{% url 'cart-remove' item.id %}" method="post">
+                    <form action="" method="post">
                       {% csrf_token %}
                     <button
                       class="absolute -right-2 -top-2 flex h-8 w-8 items-center justify-center rounded-full bg-background"
@@ -2401,6 +2404,25 @@
         </div>
       </div>
       </header>
+        <section>
+{% if messages %}
+  <div class="messages-container fixed top-6 right-6 z-50 flex flex-col gap-4 max-w-sm">
+    {% for message in messages %}
+      <div
+        class="message rounded-xl px-6 py-4 shadow-lg text-base font-semibold flex items-center gap-4
+               {{ message.tags }}"
+        role="alert"
+      >
+        <span class="message-icon text-lg">
+          {% if 'success' in message.tags %}✔{% elif 'error' in message.tags %}✖{% elif 'warning' in message.tags %}⚠{% else %}ℹ{% endif %}
+        </span>
+        <span>{{ message }}</span>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+</section>
+
         {% block page_content %} {% endblock %}
 
 <footer class="relative border-t bg-muted">
@@ -2653,5 +2675,18 @@
     </div>
 
   </body>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const messages = document.querySelectorAll('.messages-container .message');
+  messages.forEach(msg => {
+    setTimeout(() => {
+      msg.style.opacity = '0';
+      msg.style.transform = 'translateX(20px)';
+      setTimeout(() => msg.remove(), 300);
+    }, 4000);
+  });
+});
 
+
+</script>
 </html>
